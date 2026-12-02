@@ -46,9 +46,12 @@ class WindowOverlay {
             fullscreen: windowType === "exclusive",
             webPreferences: {
                 preload: path.join(import.meta.dirname, 'preload.js'),
+                devTools: AppState.developerEnvironment
             },
         });
         this.instance = win;
+        if (!AppState.developerEnvironment)
+            win.removeMenu();
 
         if (!(windowType === "borderless" || windowType === "windowed")) {
             win.setIgnoreMouseEvents(true);
