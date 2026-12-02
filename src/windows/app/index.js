@@ -39,6 +39,7 @@ class WindowApp {
                 devTools: AppState.developerEnvironment
             },
         });
+        this.instance = win;
         if (!AppState.developerEnvironment)
             win.removeMenu();
 

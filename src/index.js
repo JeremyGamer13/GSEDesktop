@@ -10,9 +10,11 @@ import AppState from "./util/app-state.js";
 import AppPaths from './util/app-paths.js';
 import DatabaseConfig from "./util/gse-config.js";
 
-import "./main/title-bar.js";
 import "./main/gse-config.js";
 import "./main/gse-overlay.js";
+import "./main/system-tray.js";
+import "./main/system-notification.js";
+import "./main/title-bar.js";
 import "./main/renderer-dialog.js";
 
 // NOTE: Try to create core folders before creating other things

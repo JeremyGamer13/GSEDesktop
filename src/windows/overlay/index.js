@@ -48,6 +48,7 @@ class WindowOverlay {
                 preload: path.join(import.meta.dirname, 'preload.js'),
             },
         });
+        this.instance = win;
 
         if (!(windowType === "borderless" || windowType === "windowed")) {
             win.setIgnoreMouseEvents(true);
