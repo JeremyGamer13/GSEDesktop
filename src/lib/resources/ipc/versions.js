@@ -1,4 +1,4 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 
 /** @ts-ignore Added by preload.js @type {string} */
 export const node = browser ? window.ipcVersions.versions.node : "";

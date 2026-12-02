@@ -1,5 +1,5 @@
 import * as store from "svelte/store";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 
 export const minimized = store.writable(false);
 export const maximized = store.writable(false);

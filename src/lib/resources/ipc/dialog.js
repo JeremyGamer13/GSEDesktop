@@ -1,4 +1,4 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 
 /**
  * Shows a message box.
@@ -40,12 +40,9 @@ export const showSaveDialog = async () => {
 // Helpers
 export const alert = async (message = "") => {
     // @ts-ignore Added by preload.js
-    await showMessageBox({
-        type: "info",
-        title: "GSEDesktop",
-        message: message
-    });
-}
+    await showMessageBox({ type: "info", title: "GSEDesktop", message });
+};
+
 export const confirm = async (message = "") => {
     // @ts-ignore Added by preload.js
     const result = await showMessageBox({

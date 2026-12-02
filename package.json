@@ -53,5 +53,9 @@
     },
     "allowScripts": {
         "uiohook-napi@1.5.5": true
+    },
+    "imports": {
+        "#lib": "./src/lib/index.js",
+        "#lib/*": "./src/lib/*"
     }
 }
