@@ -23,12 +23,17 @@ const defaultConfig = {
     "keybindOverlayReset": [MapRawToName.get(UiohookKey.Ctrl), MapRawToName.get(UiohookKey.Shift), MapRawToName.get(UiohookKey.F8)],
     "keybindConfigOpen": [MapRawToName.get(UiohookKey.Ctrl), MapRawToName.get(UiohookKey.Shift), MapRawToName.get(UiohookKey.Alt), MapRawToName.get(UiohookKey.F6)],
     "keybindConfigClose": [MapRawToName.get(UiohookKey.Ctrl), MapRawToName.get(UiohookKey.Shift), MapRawToName.get(UiohookKey.Alt), MapRawToName.get(UiohookKey.F7)],
+
+    "overlayWindowType": "overlay",
+    "overlayWindowBackgroundTransparent": true,
+    "overlayWindowBackgroundColor": "#00000000",
 };
 if (DatabaseConfig.get("firstTime") !== false) {
     for (const key in defaultConfig) {
         const defaultValue = defaultConfig[key];
-        DatabaseConfig.set(key, defaultValue);
+        DatabaseConfig.setLocal(key, defaultValue);
     }
+    DatabaseConfig.saveDataToFile();
 }
 
 export default DatabaseConfig;

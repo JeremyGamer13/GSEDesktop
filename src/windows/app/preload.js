@@ -18,15 +18,15 @@ electron.contextBridge.exposeInMainWorld('ipcPlatform', {
 // ipcWindow
 const onStateChangeListeners = new Set();
 electron.contextBridge.exposeInMainWorld('ipcWindow', {
-    minimize:       async () => await electron.ipcRenderer.invoke("window-app-minimize"),
-    maximizeToggle: async () => await electron.ipcRenderer.invoke("window-app-maximize-toggle"),
-    close:          async () => await electron.ipcRenderer.invoke("window-app-close"),
+    minimize:       async () => await electron.ipcRenderer.invoke("window-minimize"),
+    maximizeToggle: async () => await electron.ipcRenderer.invoke("window-maximize-toggle"),
+    close:          async () => await electron.ipcRenderer.invoke("window-close"),
     onStateChange: (callback) => {
         onStateChangeListeners.add(callback);
         return () => onStateChangeListeners.delete(callback);
     },
 });
-electron.ipcRenderer.on("window-app-state-titlebar", (_, state) => {
+electron.ipcRenderer.on("window-state-titlebar", (_, state) => {
     for (const callback of onStateChangeListeners) {
         queueMicrotask(() => callback(state));
     }

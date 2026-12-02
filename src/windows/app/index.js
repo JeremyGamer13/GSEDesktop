@@ -6,10 +6,11 @@ import path from 'node:path';
 
 import electron from 'electron';
 
-import { listenStateTitleBar } from '../listen-state-titlebar.js';
-import { patchExternalURLs } from '../patch-external-urls.js';
-
 import AppState from '../../util/app-state.js';
+import DatabaseConfig from "../../util/gse-config.js";
+
+import { patchExternalURLs } from '../patch-external-urls.js';
+import { listenStateTitleBar } from '../listen-state-titlebar.js';
 
 const pathAssets = path.join(import.meta.dirname, "../../../static/");
 const iconApp = electron.nativeImage.createFromPath(path.join(pathAssets, "/app/icon-app.png"));
@@ -27,10 +28,12 @@ class WindowApp {
             return this.instance;
 
         // ,make a new window
+        const showOnStart = !DatabaseConfig.get("launchMinimized");
         const win = new electron.BrowserWindow({
             icon: iconApp,
             width: 740,
             height: 480,
+            show: showOnStart,
             webPreferences: {
                 preload: path.join(import.meta.dirname, 'preload.js'),
                 devTools: AppState.developerEnvironment
@@ -40,6 +43,11 @@ class WindowApp {
             win.removeMenu();
 
         win.loadFile('build/app.html');
+        win.on("close", (event) => {
+            if (AppState.quitting) return;
+            event.preventDefault();
+            win.hide();
+        });
         win.on("closed", () => {
             this.instance = null;
         });

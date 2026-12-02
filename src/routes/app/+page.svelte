@@ -1,6 +1,22 @@
-<svelte:head>
-    <title>GSEDesktop</title>
-</svelte:head>
+<script lang="ts">
+    import { onMount } from "svelte";
 
-<h1>First-time Configuration</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+    import * as gseConfig from "#lib/resources/gse/config.js";
+
+    let config = $derived({});
+    let configLoaded = $state(false);
+    const configReload = async () => {
+        configLoaded = false;
+        config = await gseConfig.read();
+        configLoaded = true;
+    };
+    onMount(configReload);
+</script>
+
+<h1>Overlay</h1>
+<button>Open</button>
+<button>Close</button>
+<button>Reset</button>
+<h1>Configuration</h1>
+{configLoaded}
+{JSON.stringify(config)}

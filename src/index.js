@@ -8,8 +8,11 @@ import WindowOverlay from "./windows/overlay/index.js";
 
 import AppState from "./util/app-state.js";
 import AppPaths from './util/app-paths.js';
+import DatabaseConfig from "./util/gse-config.js";
 
+import "./main/title-bar.js";
 import "./main/gse-config.js";
+import "./main/gse-overlay.js";
 import "./main/renderer-dialog.js";
 
 // NOTE: Try to create core folders before creating other things
@@ -18,7 +21,9 @@ await AppPaths.ensureCoreDirectories();
 electron.app.whenReady().then(async () => {
     electron.app.setAppUserModelId('com.jeremygamer13.gsedesktop');
 
-    const windowApp = WindowApp.create();
+    WindowApp.create();
+    if (DatabaseConfig.get("launchOverlay"))
+        WindowOverlay.create();
 });
 electron.app.on('window-all-closed', () => {
     if (AppState.quitting)
