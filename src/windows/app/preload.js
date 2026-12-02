@@ -16,20 +16,13 @@ electron.contextBridge.exposeInMainWorld('ipcPlatform', {
 });
 
 // ipcWindow
-const onStateChangeListeners = new Set();
 electron.contextBridge.exposeInMainWorld('ipcWindow', {
     minimize:       async () => await electron.ipcRenderer.invoke("window-minimize"),
     maximizeToggle: async () => await electron.ipcRenderer.invoke("window-maximize-toggle"),
     close:          async () => await electron.ipcRenderer.invoke("window-close"),
-    onStateChange: (callback) => {
-        onStateChangeListeners.add(callback);
-        return () => onStateChangeListeners.delete(callback);
-    },
 });
 electron.ipcRenderer.on("window-state-titlebar", (_, state) => {
-    for (const callback of onStateChangeListeners) {
-        queueMicrotask(() => callback(state));
-    }
+    window.dispatchEvent(new CustomEvent("gse-window-state-titlebar", { detail: state }));
 });
 
 // ipcDialog
@@ -43,4 +36,13 @@ electron.contextBridge.exposeInMainWorld('ipcDialog', {
 // gseConfig
 electron.contextBridge.exposeInMainWorld('gseConfig', {
     read: async () => await electron.ipcRenderer.invoke("gse-config-read"),
+});
+
+// gseOverlay
+electron.contextBridge.exposeInMainWorld('gseOverlay', {
+    create: async () => await electron.ipcRenderer.invoke("gse-overlay-create"),
+    kill: async () => await electron.ipcRenderer.invoke("gse-overlay-kill"),
+    reset: async () => await electron.ipcRenderer.invoke("gse-overlay-reset"),
+    message: async (message = "") => await electron.ipcRenderer.invoke("gse-overlay-message", message),
+    display: async (payload = {}) => await electron.ipcRenderer.invoke("gse-overlay-display", payload),
 });

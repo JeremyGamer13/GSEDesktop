@@ -17,9 +17,10 @@ export const close = async () => {
 }
 
 if (browser) {
-    // @ts-ignore Added by preload.js
-    window.ipcWindow.onStateChange((state) => {
-        minimized.set(state.minimized);
-        maximized.set(state.maximized);
+    window.addEventListener("gse-window-state-titlebar", (event) => {
+        // @ts-ignore
+        minimized.set(event.detail.minimized);
+        // @ts-ignore
+        maximized.set(event.detail.maximized);
     });
 }

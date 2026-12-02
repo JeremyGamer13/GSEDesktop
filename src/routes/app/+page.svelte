@@ -1,7 +1,8 @@
 <script lang="ts">
     import { onMount } from "svelte";
 
-    import * as gseConfig from "#lib/resources/gse/config.js";
+    import * as gseOverlay from "#lib/resources/app/gse/overlay.js";
+    import * as gseConfig from "#lib/resources/shared/gse/config.js";
 
     let config = $derived({});
     let configLoaded = $state(false);
@@ -14,9 +15,9 @@
 </script>
 
 <h1>Overlay</h1>
-<button>Open</button>
-<button>Close</button>
-<button>Reset</button>
+<button onclick={() => gseOverlay.create()}>Open</button>
+<button onclick={() => gseOverlay.kill()}>Close</button>
+<button onclick={() => gseOverlay.reset()}>Reset</button>
 <h1>Configuration</h1>
 {configLoaded}
 {JSON.stringify(config)}

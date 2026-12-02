@@ -14,3 +14,20 @@ electron.ipcMain.handle("gse-overlay-kill", () => {
         return;
     WindowOverlay.instance.close();
 });
+
+electron.ipcMain.handle("gse-overlay-reset", () => {
+    if (!WindowOverlay.instance)
+        return;
+    WindowOverlay.instance.webContents.send("gse-overlay-reset");
+});
+electron.ipcMain.handle("gse-overlay-message", (_, message = "") => {
+    if (!WindowOverlay.instance)
+        return;
+    WindowOverlay.instance.webContents.send("gse-overlay-message", message);
+});
+
+electron.ipcMain.handle("gse-overlay-display", (_, payload = {}) => {
+    if (!WindowOverlay.instance)
+        return;
+    WindowOverlay.instance.webContents.send("gse-overlay-display", payload);
+});

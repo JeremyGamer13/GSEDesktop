@@ -1,4 +1,4 @@
-import { platform } from "./ipc/platform";
+import { platform } from "./shared/ipc/platform.js";
 
 // NOTE: Never expose UiohookKey key codes outside of the app's internals (not even config files should use them)
 export const MapNameToDisplay = new Map([
