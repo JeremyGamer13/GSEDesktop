@@ -7,6 +7,13 @@ import WindowApp from "./windows/app/index.js";
 import WindowOverlay from "./windows/overlay/index.js";
 
 import AppState from "./util/app-state.js";
+import AppPaths from './util/app-paths.js';
+
+import "./main/gse-config.js";
+import "./main/renderer-dialog.js";
+
+// NOTE: Try to create core folders before creating other things
+await AppPaths.ensureCoreDirectories();
 
 electron.app.whenReady().then(async () => {
     electron.app.setAppUserModelId('com.jeremygamer13.gsedesktop');

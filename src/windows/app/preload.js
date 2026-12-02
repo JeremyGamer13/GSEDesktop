@@ -9,6 +9,12 @@ electron.contextBridge.exposeInMainWorld('ipcVersions', {
     }
 });
 
+// ipcPlatform
+electron.contextBridge.exposeInMainWorld('ipcPlatform', {
+    platform: process.platform,
+    arch: process.arch,
+});
+
 // ipcWindow
 const onStateChangeListeners = new Set();
 electron.contextBridge.exposeInMainWorld('ipcWindow', {
@@ -32,4 +38,9 @@ electron.contextBridge.exposeInMainWorld('ipcDialog', {
     showErrorBox: async (title, content) => await electron.ipcRenderer.invoke("dialog-error", {title, content}),
     showOpenDialog: async (options) => await electron.ipcRenderer.invoke("dialog-open", options),
     showSaveDialog: async (options) => await electron.ipcRenderer.invoke("dialog-save", options),
+});
+
+// gseConfig
+electron.contextBridge.exposeInMainWorld('gseConfig', {
+    read: async () => await electron.ipcRenderer.invoke("gse-config-read"),
 });
