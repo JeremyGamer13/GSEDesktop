@@ -4,12 +4,9 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
 	plugins: [
-		sveltekit({
-			compilerOptions: {
-				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
-				runes: ({ filename }) =>
-					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
-			},
+        sveltekit({
+            dynamicCompileOptions: ({ filename }) => filename.includes('node_modules') ? undefined : { runes: true },
+            compilerOptions: { runes: true },
             files: {
                 appTemplate: 'src/svelte/app.html',
                 errorTemplate: "src/svelte/error.html",

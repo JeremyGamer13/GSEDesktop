@@ -1,11 +1,11 @@
-import Electron from "electron";
+import electron from "electron";
 
 import * as Canvas from "skia-canvas";
 import screenshots from "node-screenshots";
 
 class OperatingSystem {
     static async screenshot() {
-        const display = Electron.screen.getPrimaryDisplay();
+        const display = electron.screen.getPrimaryDisplay();
         const monitor = screenshots.Monitor.fromPoint(display.bounds.x, display.bounds.y);
 
         const image = await monitor.captureImage();

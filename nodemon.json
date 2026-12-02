@@ -6,7 +6,8 @@
         "src/",
         "static/",
         "assets/",
-        "node_modules/"
+        "node_modules/",
+        "vite.config.ts"
     ],
     "ignoreRoot": [".git"],
     "ext": "js,json,html,css,bat,png,jpeg,jpg,jfif,gif,mp3,ogg,wav,flac,mp4,webm,webp,svelte,ts,mjs,cjs,svg,svx",

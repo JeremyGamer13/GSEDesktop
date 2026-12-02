@@ -1,5 +1,5 @@
 <script>
-    import * as IPCVersions from "#lib/resources/ipc/versions";
+    import * as IPCVersions from "#lib/resources/ipc/versions.js";
 </script>
 
 <p><small style="font-size: 0.75rem">

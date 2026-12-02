@@ -8,6 +8,9 @@ import electron from 'electron';
 
 import AppState from '../../util/app-state.js';
 
+const pathAssets = path.join(import.meta.dirname, "../../../static/");
+const iconOverlay = electron.nativeImage.createFromPath(path.join(pathAssets, "/app/icon-overlay.png"));
+
 class WindowOverlay {
     /**
      * The single instance of the overlay window
@@ -27,6 +30,7 @@ class WindowOverlay {
         const display = electron.screen.getPrimaryDisplay();
         const { x, y, width, height } = display.workArea;
         const win = new electron.BrowserWindow({
+            icon: iconOverlay,
             width,
             height,
             frame: false,

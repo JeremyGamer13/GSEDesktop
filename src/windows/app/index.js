@@ -11,6 +11,9 @@ import { patchExternalURLs } from '../patch-external-urls.js';
 
 import AppState from '../../util/app-state.js';
 
+const pathAssets = path.join(import.meta.dirname, "../../../static/");
+const iconApp = electron.nativeImage.createFromPath(path.join(pathAssets, "/app/icon-app.png"));
+
 class WindowApp {
     /**
      * The single instance of the app window
@@ -25,13 +28,16 @@ class WindowApp {
 
         // ,make a new window
         const win = new electron.BrowserWindow({
-            width: 800,
-            height: 600,
-            frame: false,
+            icon: iconApp,
+            width: 740,
+            height: 480,
             webPreferences: {
                 preload: path.join(import.meta.dirname, 'preload.js'),
+                devTools: AppState.developerEnvironment
             },
         });
+        if (!AppState.developerEnvironment)
+            win.removeMenu();
 
         win.loadFile('build/app.html');
         win.on("closed", () => {
