@@ -1,4 +1,4 @@
-const xmlEscape = (unsafe) => {
+const xmlEscape = (unsafe = "") => {
     unsafe = String(unsafe);
     return unsafe.replace(/[<>&'"]/g, c => {
         switch (c) {

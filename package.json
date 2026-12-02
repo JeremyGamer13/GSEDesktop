@@ -18,25 +18,40 @@
     "type": "module",
     "main": "src/index.js",
     "scripts": {
+        "dev": "nodemon",
+        "dev:vite": "vite dev",
         "start": "electron . --trace-warnings",
-        "dev": "nodemon"
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "build": "vite build",
+        "preview": "vite preview",
+        "prepare": "svelte-kit sync || echo ''",
+        "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+        "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
     },
     "dependencies": {
         "auth-bearer-parser": "^1.0.2",
-        "body-parser": "^1.20.2",
-        "canvas": "^3.1.0",
-        "cors": "^2.8.5",
-        "dotenv": "^16.4.7",
-        "express": "^4.19.2",
-        "glob": "^11.0.2",
-        "screenshot-desktop": "^1.15.1",
-        "sync-json-database": "^1.0.4",
-        "uiohook-napi": "^1.5.4",
-        "uuid": "^11.0.5"
+        "dotenv": "^18.0.10",
+        "express": "^5.3.0",
+        "glob": "^15.0.0",
+        "node-screenshots": "^0.2.8",
+        "skia-canvas": "^4.0.1",
+        "sync-json-database": "^1.0.5",
+        "uiohook-napi": "^1.5.5",
+        "uuid": "^14.0.3"
     },
     "devDependencies": {
-        "@electron/rebuild": "^3.7.2",
-        "electron": "^34.2.0",
-        "nodemon": "^3.1.10"
+        "@sveltejs/adapter-static": "^4.0.1",
+        "@sveltejs/kit": "^3.4.1",
+        "@sveltejs/vite-plugin-svelte": "^7.3.2",
+        "@electron/rebuild": "^4.2.1",
+        "electron": "^45.5.0",
+        "nodemon": "^3.1.14",
+        "svelte": "^5.59.2",
+        "svelte-check": "^4.7.9",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.1"
+    },
+    "allowScripts": {
+        "uiohook-napi@1.5.5": true
     }
 }

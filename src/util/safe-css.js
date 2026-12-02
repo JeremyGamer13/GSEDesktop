@@ -1,3 +1,4 @@
+// DISCLOSURE: this list is mostly just grabbed from llm
 const safeProperties = [
     // Layout & Positioning
     "position", "top", "right", "bottom", "left",

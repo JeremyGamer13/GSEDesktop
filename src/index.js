@@ -11,42 +11,47 @@ let globalWindow;
  * @type {Electron.BrowserWindow}
  */
 let overlayWindow;
+
+const isProduction = Electron.app.isPackaged;
 let shuttingDown = false;
 
+const pathAssets = path.join(import.meta.dirname, "../assets/");
+const iconApp = Electron.nativeImage.createFromPath(path.join(pathAssets, "/app/icon-app.png"));
+const iconOverlay = Electron.nativeImage.createFromPath(path.join(pathAssets, "/app/icon-overlay.png"));
+
+// TODO: remove these and use the windows stuff in the other dirs
 const createWindow = () => {
     const win = new Electron.BrowserWindow({
-        icon: path.join(__dirname, '../../assets/app/icon_app.png'),
+        icon: iconApp,
         width: 720,
         height: 640,
-        sandbox: false,
         // show: !(env.getBool("ELECTRON_TRAY") && env.getBool("ELECTRON_TRAY_START")),
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
-            nodeIntegration: true,
-            webSecurity: false
+            devTools: !isProduction
         }
     });
+
+    if (isProduction) {
+        win.removeMenu();
+    }
 
     win.loadFile(path.join(__dirname, 'index.html'));
     return win;
 };
 const createOverlayWindow = () => {
-    // Making the overlay window fullscreen breaks some apps that also want to be in fullscreen.
-    // The taskbar will stay visible inside of games if we use real fullscreen.
+    // NOTE: Making the overlay window fullscreen breaks some apps that also want to be in fullscreen. (the taskbar will always be visible)
     const display = Electron.screen.getPrimaryDisplay();
     const { x, y, width, height } = display.workArea;
     const win = new Electron.BrowserWindow({
-        icon: path.join(__dirname, '../../assets/app/icon_overlay.png'),
+        icon: iconOverlay,
         width,
         height,
-        sandbox: false,
         transparent: true,
         resizable: false,
         frame: false,
         webPreferences: {
             preload: path.join(__dirname, 'preload-overlay.js'),
-            nodeIntegration: true,
-            webSecurity: false
         }
     });
 
@@ -121,20 +126,9 @@ const createHandlers = () => {
             win.blur();
         }
     });
-
-    Electron.ipcMain.handle("delete-file-temp", (_, { path: filePath }) => {
-        const tempPath = path.join(__dirname, "../../temp") + path.sep;
-        if (!filePath.startsWith(tempPath)) return;
-
-        if (!fs.existsSync(filePath)) return;
-        fs.rmSync(filePath);
-    });
 };
 const createSystemTray = () => {
-    const iconPath = path.join(__dirname, '../../assets/app/icon_app.png');
-    const icon = Electron.nativeImage.createFromPath(iconPath);
-    const tray = new Electron.Tray(icon);
-
+    const tray = new Electron.Tray(iconApp);
     tray.setToolTip('GSEDesktop - Green Screen Effects for Desktop');
     tray.setTitle('GSEDesktop');
 
@@ -190,15 +184,12 @@ const initialize = async () => {
     // }
 
     // if (env.getBool("ELECTRON_NOTIFICATION") && !AppGlobal.isGoingToReloadALot) {
-    //     const iconPath = path.join(__dirname, '../../assets/app/icon_app.png');
-    //     const icon = Electron.nativeImage.createFromPath(iconPath);
-
     //     const notification = new Electron.Notification({
     //         title: "GSEDesktop",
     //         body: env.getBool("ELECTRON_TRAY") ?
     //             "GSEDesktop is active. Close in system tray to exit." :
     //             "GSEDesktop is active. Close window to exit.",
-    //         icon,
+    //         iconApp,
     //     });
 
     //     notification.show();

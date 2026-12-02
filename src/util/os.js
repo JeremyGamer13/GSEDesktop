@@ -1,31 +1,28 @@
 import Electron from "electron";
 
-import * as Canvas from "canvas";
-import screenshotDesktop from "screenshot-desktop";
+import * as Canvas from "skia-canvas";
+import screenshots from "node-screenshots";
 
 class OperatingSystem {
-    static async screenshot(onlyElectronWorkingArea) {
-        const buffer = await screenshotDesktop({
-            format: "png"
-        });
+    static async screenshot() {
+        const display = Electron.screen.getPrimaryDisplay();
+        const monitor = screenshots.Monitor.fromPoint(display.bounds.x, display.bounds.y);
+
+        const image = await monitor.captureImage();
+        const buffer = await image.toPng();
         
-        let finalBuffer = buffer;
-        if (onlyElectronWorkingArea) {
-            const display = Electron.screen.getPrimaryDisplay();
-            const x = Math.ceil(display.workArea.x * display.scaleFactor);
-            const y = Math.ceil(display.workArea.y * display.scaleFactor);
-            const width = Math.floor(display.workArea.width * display.scaleFactor);
-            const height = Math.floor(display.workArea.height * display.scaleFactor);
+        // crop to only the electron area
+        const x = Math.ceil(display.workArea.x * display.scaleFactor);
+        const y = Math.ceil(display.workArea.y * display.scaleFactor);
+        const width = Math.floor(display.workArea.width * display.scaleFactor);
+        const height = Math.floor(display.workArea.height * display.scaleFactor);
 
-            const canvas = Canvas.createCanvas(width, height);
-            const ctx = canvas.getContext("2d");
-            
-            const image = await Canvas.loadImage(buffer);
-            ctx.drawImage(image, x, y, width, height, 0, 0, width, height);
-            finalBuffer = canvas.toBuffer("image/png");
-        }
-
-        return finalBuffer;
+        const canvas = new Canvas.Canvas(width, height);
+        const ctx = canvas.getContext("2d");
+        
+        const loadedImage = await Canvas.loadImage(buffer);
+        ctx.drawImage(loadedImage, x, y, width, height, 0, 0, width, height);
+        return await canvas.toBuffer("image/png");
     }
 }
 
