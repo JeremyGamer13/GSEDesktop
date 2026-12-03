@@ -26,6 +26,9 @@ electron.app.whenReady().then(async () => {
     WindowApp.create();
     if (DatabaseConfig.get("launchOverlay"))
         WindowOverlay.create();
+    
+    // next write to the db removes firstTime flag
+    DatabaseConfig.setLocal("firstTime", false);
 });
 electron.app.on('window-all-closed', () => {
     if (AppState.quitting)

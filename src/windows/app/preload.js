@@ -36,6 +36,7 @@ electron.contextBridge.exposeInMainWorld('ipcDialog', {
 // gseConfig
 electron.contextBridge.exposeInMainWorld('gseConfig', {
     read: async () => await electron.ipcRenderer.invoke("gse-config-read"),
+    write: async (partial) => await electron.ipcRenderer.invoke("gse-config-write", partial),
 });
 
 // gseOverlay

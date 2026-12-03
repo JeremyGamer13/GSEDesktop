@@ -15,7 +15,7 @@ const defaultConfig = {
     "firstTime": true,
     "launchOverlay": true,
     "launchStartup": false,
-    "launchMinimized": true,
+    "launchMinimized": false,
     "launchReminder": false,
 
     "keybindOverlayOpen": [MapRawToName.get(UiohookKey.Ctrl), MapRawToName.get(UiohookKey.Shift), MapRawToName.get(UiohookKey.F6)],
